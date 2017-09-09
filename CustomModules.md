@@ -285,7 +285,7 @@ sub run_command($self, $cmd, %opt)
 ```
 
 The parameter `$cmd` is an *arrayref* (not a string, so this can use
-`fork` and `execvp`` instead of slower `system`) describing a program
+`fork` and `execvp` instead of slower `system`) describing a program
 to be run and its parameters, like `[qw(pamixer --sink 0 --get-volume)]`.
 
 Options passed in `%opt` are, again, `status_fatal` and `stderr_fatal`.
