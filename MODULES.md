@@ -33,9 +33,9 @@ modules:
 
 **All** modules take the following parameters:
 
-  - `driver` — name of the perl module that provides the implementation,
+  - `driver` — name of the Perl module that provides the implementation,
     this argument is **required**,
-  - `refresh` — number of ticks between invokations, defaults to `0`
+  - `refresh` — number of ticks between invocations, defaults to `0`
     (component is redrawn every tick)
   - `timeout` — overrides the global configuration, use scarcely
 
@@ -48,8 +48,7 @@ options and requirements (installed programs, Perl modules etc).
 
 Displays CPU utilization, based on what `/proc/cpuinfo` provides in ArchLinux.
 This *may* work on other platforms as well, but the fields in `/proc/cpuinfo`
-may have different meaning on different platforms. Contributions for
-other platforms are welcome.
+may have different meaning. Contributions for other platforms are welcome.
 
 The foreground color changes from green to red depending on the utilization.
 By default, the utilization of all processors is displayed (prefixed with `A`).
@@ -95,8 +94,7 @@ Example:
 ![Backlight Example](img/backlight.png)
 
 Displays the current value of the backlight using information
-in `/sys/class/backlight/`. Useless on workstations with displays
-whose backlight is not controlled by the computer.
+in `/sys/class/backlight/`. Probably useful only for notebooks.
 The component will invert for a few ticks if the value changes.
 
 The backlight can also be changed by using wheel up and down,
@@ -104,9 +102,9 @@ but only if the program `xbacklight` is installed.
 Pressing the middle button will toggle the 0% and 40% state.
 
 Note that on some notebooks (like mine) the ACPI events can be delayed
-for up to two seconds. This is a bug that has not been adressed yet,
+for up to two seconds. This is a bug that has not been addressed yet,
 at least I don't know about it. If changing the backlight levels
-cause the module to time out, consider adding the `timeout` parameter
+causes the module to time out, consider adding the `timeout` parameter
 of at least 3 ticks to the configuration.
 
 ## Events
@@ -351,9 +349,9 @@ Displays information about a network interface.
 By default shows only an indicator whether the interface is DOWN (gray), UP
 with no IPs (orange) or UP (green) and ESSID if available.
 
-Adresses are parsed from the output of `ip addr show ${DEVICE}`. Only
-adresses with `scope global` are shown. If the device happens to have
-an essid assigned (retrieved by `iwgetid`), it is shown as the first entry.
+Addresses are parsed from the output of `ip addr show ${DEVICE}`. Only
+addresses with `scope global` are shown. If the device happens to have
+an ESSID assigned (retrieved by `iwgetid`), it is shown as the first entry.
 
 ## Events
 
@@ -483,7 +481,7 @@ which are here called "displays" for simplicity.
     - `icon` — icon of the display,
     - `format` — format string, see below
     - `watch` — name of the variable that controls the color, **must be a variable representing percentage**
-    - `more` — either `better` or `worse`, choses the gradient based on the value of
+    - `more` — either `better` or `worse`, chooses the gradient based on the value of
       the variable defined in `watch`
   - `warning` — when the value of `watch` is above (`more: worse`) this percentage,
     the component will invert its colors; when `more: better` is set, `100 - warning`

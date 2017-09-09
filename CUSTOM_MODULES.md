@@ -25,12 +25,12 @@ modules:
 In the above example, the `Breeze::Core::init_modules` method will first
 load `Namespace::Module` and then call its constructor. If the constructor
 fails or does not return a blessed object, the module is considered failed
-and a failed placeholder is displayed instead (`Stalk::Fail`).
+and a failed placeholder will be displayed instead (`Stalk::Fail`).
 
-Once the module is initialized, each tick a method `invoke` is called,
+Once the module is initialized, a method `invoke` is called each tick,
 with no parameters. This method is supposed to return a hashref which
-describes what should be displayed. Detalils on this hash will be
-discussed later. Similarly, when an event for the component occurs,
+describes what should be displayed. Details on this hash are described
+below. Similarly, when an event for a component occurs,
 an appropriate method on the component is called. The event handler
 can also return a hash, which has a limited ability to control the output
 during the next invocation.
@@ -77,7 +77,8 @@ The following parameters are *always* passed to the constructor from wild-breeze
     specified in the configuration
   - `timeout` — how much time `invoke` and event handlers have to produce the output
   - `log` — an instance of logger, see [Logging](#logging)
-  - `theme` — an instance of theme, you will probably not use
+  - `theme` — an instance of theme, most of the times you will not use
+    this at all
 
 For instance,
 
@@ -117,9 +118,10 @@ sub invoke($self)
 This method is called when the module component is being redrawn.
 This does *not* need to be every second. If you specify `refresh: N` parameter
 in the configuration and `N > 0`, then the output will be cached for `N` ticks.
-The method itself can, in fact, ask wild-breeze to cache the output on demand.
+The method itself can, in fact, ask wild-breeze to cache the output on demand,
+see `cache` hash key below.
 
-If the method does not return before the timeout expires, it gets interrupted
+If the method does not return before the timeout expires, it will be interrupted
 and a failed placeholder will be shown instead. If the method timeouts or fails
 too many times (see `timeouts` and `fails`, respectively), the module will be
 disabled entirely.
@@ -153,7 +155,7 @@ Example:
     };
 ```
 
-will produce ![example](example-1.png) and will cache this output for 5 ticks.
+will produce ![example](img/example-1.png) and will cache this output for 5 ticks.
 
 ### Events
 
@@ -167,13 +169,13 @@ the handler does nothing). If it evaluates to true, the cached output (if any)
 will be flushed and the component will be redrawn next tick.
 
 ```perl
-sub on_left_click($)
-sub on_middle_click($)
-sub on_right_click($)
-sub on_wheel_up($)
-sub on_wheel_down($)
-sub on_back($)
-sub on_next($)
+sub on_left_click($) {}
+sub on_middle_click($) {}
+sub on_right_click($) {}
+sub on_wheel_up($) {}
+sub on_wheel_down($) {}
+sub on_back($) {}
+sub on_next($) {}
 ```
 
 These methods will be called for respective events.
@@ -189,7 +191,7 @@ keys are looked for:
      evaluates to 0
 
 ```perl
-sub on_event($self, $event)
+sub on_event($self, $event) {}
 ```
 
 An event handler that is called for an unknown event (e.g. special buttons).
@@ -209,7 +211,7 @@ but these provide basic implementations for events and some extra features.
 This module provides basic implementation for the constructor, method `invoke`
 (which carps when called, so you *must* override it) and implementations
 for event handles, which do nothing. `refresh_on_event` returns `0` when
-called.
+called, but you can override this method if needed.
 
 You can use the following template:
 
@@ -235,7 +237,8 @@ sub new($class, %args) {
 }
 
 sub invoke($self) {
-    # do something
+    my $data = {};
+    # do something, preferably fill $data
     return $data;
 }
 
@@ -245,8 +248,9 @@ sub invoke($self) {
 ```
 
 The class provides getters for `log`, `name`, `timeout`
-and `refresh` (`driver` woudl make no sense, as you just *know* which module
-you are implementing right now), e.g. `$self->log->info("message");`.
+and `refresh` (`driver` would make no sense, as you just *know* which module
+you are implementing right now), so you can make method calls
+like `$self->log->info("message");`.
 
 ### `Stalk::Command`
 
@@ -299,9 +303,12 @@ it like this:
 my ($output, undef, undef) = $self->run_command(...);
 ```
 
+Do not forget that **this is a method**, so you need to call it as
+`$self->run_command(...)`.
+
 ## Logging
 
-Logging facility is implemented in `Breeze::Logger`. Details on
+Logging facility is implemented in `Breeze::Logger`. For details on
 how file or stderr loggers are implemented, please see
 
   - `perldoc Breeze/Logger.pm`
@@ -320,7 +327,7 @@ Logger provides the following methods:
 
 ## Theming
 
-In wild-breeze, theme is simply a hash of colors. More details on how
+In wild-breeze, theme is simply a hash of colors. For more details on how
 to write your own theme, see [Themes](THEMES.md).
 
 ### Single colors
@@ -341,13 +348,14 @@ ways to define a color:
 The theme file **must** always define the following colors:
 `black`, `silver`, `white`, `red`, `green`, `blue`, `magenta`, `cyan`,
 `yellow` and one of `gray` or `grey` (the other will be set to the same value).
-You are encouraged to use these colors as defaults.
+You are encouraged to use these colors as defaults, i.e. last entries
+of color lists.
 
 ### Gradients
 
 Sometimes you may need to display a color within some gradient, e.g.
 battery level could have a color between red and green, depending on the
-energy stored.
+remaining power.
 
 This is achieved by setting `color_grad` or `background_grad` keys.
 These should be arrayrefs of two values, the percentage and gradient
@@ -409,7 +417,7 @@ because their original meaning was different).
 Setting `invoke => N` or `blink => N` in `invoke` will start these counters,
 and the component will be inverted or blink until these counters reach zero
 (they decrease every tick). On the other hand, `reset...` keys destroy
-these counters.
+their respective counters.
 
 So, if you set `invert => 4`, a counter with value 4 will be created
 for the module and the module will be inverted for next 4 ticks (5 if
@@ -421,7 +429,7 @@ As a simple optimization, setting `invert` or `blink` to zero will not
 actually set any counter, but will use a global counter that is never zero
 only for the current tick. Therefore, if you want the component to blink
 as long as some condition holds, you can do it simply by adding
-this snipped before returning the hashref from `invoke`:
+this snippet before returning from `invoke`:
 
 ```perl
 my $ret = { ... };

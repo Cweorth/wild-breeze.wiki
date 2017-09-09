@@ -6,7 +6,7 @@ absolutes, since these cannot be themed.
 
 ## Theme file
 
-Theme file is simply a YAML file containg a hash, where keys are names
+Theme file is simply a YAML file containing a hash, where keys are names
 and values are colors. The color name can refer again to another color,
 which we can call an "alias".
 
