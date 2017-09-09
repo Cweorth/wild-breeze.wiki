@@ -2,7 +2,7 @@
 
 `wild-breeze` is a replacement of `i3bar` with extensions and events.
 
-![Example](doc/full-example.png)
+![Example](img/full-example.png)
 
 ## Why wild-breeze?
 
