@@ -92,7 +92,7 @@ modules:
 will call
 
 ```perl
-Leaf::IPAddr->(
+Leaf::IPAddr->new(
         # parameters from Breeze
         name    => "wifi",
         driver  => "Leaf::IPAddr",
