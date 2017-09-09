@@ -328,7 +328,7 @@ Logger provides the following methods:
 ## Theming
 
 In wild-breeze, theme is simply a hash of colors. For more details on how
-to write your own theme, see [Themes](THEMES.md).
+to write your own theme, see [Themes](Themes.md).
 
 ### Single colors
 
