@@ -83,7 +83,7 @@ cpanm Math::Gradient
 ```
 
 **NOTE**: Modules in `Leaf` namespace might need other dependencies.
-Please see [Modules page](Modules.md).
+Please see [Modules page](Modules).
 
 ## Using wild-breeze
 
@@ -91,8 +91,8 @@ Please see [Modules page](Modules.md).
 
 First of all, copy the [example configuration file](example.yml) to a desired
 location (e.g. `~/.config/i3/breeze.yml`) and modify it as you want.
-You may want to add some modules, please see the list of [available modules](Modules.md)
-modules, how to configure them or a tutorial on [how to write your own modules](CustomModules.md).
+You may want to add some modules, please see the list of [available modules](Modules)
+modules, how to configure them or a tutorial on [how to write your own modules](CustomModules).
 
 ### Test run
 
@@ -109,7 +109,7 @@ information. The last two lines should be similar to
     ]
 
 If there are no messages with `fail[...]`, then all seems to be OK and you may
-continue to set up i3bar. Otherwise, see [Troubleshooting](Troubleshooting.md).
+continue to set up i3bar. Otherwise, see [Troubleshooting](Troubleshooting).
 
 ### Configuring i3bar
 
@@ -138,10 +138,10 @@ Reload i3 and enjoy!
 
 ## What next?
 
-  - [Add more modules to your configuration](Modules.md)
-  - [Create your own modules](CustomModules.md)
-  - [Create your own theme](Themes.md)
-  - [Troubleshooting](Troubleshooting.md)
+  - [Add more modules to your configuration](Modules)
+  - [Create your own modules](CustomModules)
+  - [Create your own theme](Themes)
+  - [Troubleshooting](Troubleshooting)
 
 ## Author
 

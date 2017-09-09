@@ -36,8 +36,8 @@ they must be equal.
 
 ## Other information
 
-To see which colors can be used in modules, see [Modules](Modules.md),
+To see which colors can be used in modules, see [Modules](Modules),
 each module has a section called *Theme colors*.
 
 If you want to make your module compatible with themes, see [Theming
-in custom modules](CustomModules.md#theming).
+in custom modules](CustomModules#theming).
